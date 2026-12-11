@@ -25,7 +25,7 @@ window.CSR_CONTEUDO = {
   },
 
   capa: {
-    texto: 'O Momento',
+    texto: 'The Moment',
     foto: 'assets/hero.jpg',
     descricaoDaFoto: 'Retrato de perfil sob luzes vermelhas em um viaduto à noite',
   },
@@ -74,7 +74,7 @@ window.CSR_CONTEUDO = {
         categoria: 'Street',
         fotos: [
           { arquivo: 'assets/cidade-em-vermelho.jpg', descricao: 'Silhueta em uma rua molhada, cercada de luzes vermelhas à noite', legenda: 'Cidade em vermelho', largura: 504, altura: 1024 },
-          { arquivo: 'assets/muay-thai-CKMJ-27.jpg'},
+          { arquivo: 'assets/muay-thai-CKMJ-27.jpg', descricao: 'Luta de Muay thai', legenda: 'Relaxamento', largura: 504, altura: 1024},
         ],
       },
       {
