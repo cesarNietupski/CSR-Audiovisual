@@ -25,7 +25,7 @@ window.CSR_CONTEUDO = {
   },
 
   capa: {
-    texto: 'Bend the moment',
+    texto: 'O Momento',
     foto: 'assets/hero.jpg',
     descricaoDaFoto: 'Retrato de perfil sob luzes vermelhas em um viaduto à noite',
   },
