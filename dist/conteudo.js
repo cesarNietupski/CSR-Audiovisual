@@ -74,6 +74,7 @@ window.CSR_CONTEUDO = {
         categoria: 'Street',
         fotos: [
           { arquivo: 'assets/cidade-em-vermelho.jpg', descricao: 'Silhueta em uma rua molhada, cercada de luzes vermelhas à noite', legenda: 'Cidade em vermelho', largura: 504, altura: 1024 },
+          { arquivo: 'assets/muay-thai-CKMJ-27.jpg', descricao: 'Silhueta em uma rua molhada, cercada de luzes vermelhas à noite', legenda: 'Cidade em vermelho', largura: 504, altura: 1024 },
         ],
       },
       {
