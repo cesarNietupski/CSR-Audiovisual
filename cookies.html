@@ -5,43 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
   <title>Política de Cookies e Armazenamento — CSRaudiovisual</title>
-  <link rel="icon" href="assets/icone.png" type="image/png">
+  <link data-url="site.icone" rel="icon" href="assets/icone.png" type="image/png">
   <link rel="stylesheet" href="estilos.css">
+  <script src="conteudo.js" defer></script>
+  <script src="preencher-conteudo.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#documento">Ir para o documento</a>
+  <a class="skip-link" data-texto="documentos.pularParaDocumento" href="#documento">Ir para o documento</a>
   <header class="legal-header">
     <div class="shell legal-header-inner">
-      <a class="brand" href="index.html" aria-label="CSRaudiovisual, início"><span class="brand-initials">CSR</span><span class="brand-name">AudioVisual</span></a>
-      <a class="text-link" href="index.html">Voltar ao site</a>
+      <a class="brand" data-rotulo="site.marcaAcessivel" href="index.html" aria-label="CSRaudiovisual, início"><span class="brand-initials" data-texto="site.iniciais">CSR</span><span class="brand-name" data-texto="site.nomeCurto">AudioVisual</span></a>
+      <a class="text-link" data-texto="documentos.voltarAoSite.texto" data-url="documentos.voltarAoSite.url" href="index.html">Voltar ao site</a>
     </div>
   </header>
-  <main class="legal-document" id="documento" tabindex="-1">
-    <p class="eyebrow">CSRaudiovisual · Joinville/SC</p>
+  <main class="legal-document" id="documento" data-documento="cookies" tabindex="-1">
+    <p class="eyebrow" data-texto="documentos.local">CSRaudiovisual · Joinville/SC</p>
     <h1>Política de Cookies e Armazenamento</h1>
-    <p class="legal-version">Minuta para revisão · 11 de dezembro de 2026</p>
-    <section>
-      <h2>O que o site usa</h2>
-      <p>O site da CSRaudiovisual não utiliza cookies de rastreamento, publicidade ou análise. O próprio site não instala cookies nesta versão. A configuração utiliza recursos técnicos de navegação e armazenamento local do navegador.</p>
-    </section>
-    <section>
-      <h2>Como lembramos que você viu o aviso</h2>
-      <p>Ao clicar em “Entendi”, o navegador guarda a chave <code>csr.aviso-armazenamento.v1</code> com o valor <code>entendido</code> no <code>localStorage</code>. Ela serve apenas para evitar que o mesmo aviso reapareça no mesmo navegador. O marcador não identifica você e não é enviado à CSRaudiovisual ou a terceiros.</p>
-      <p>Esse marcador permanece até você limpar os dados do site no navegador ou até uma nova versão do aviso usar uma chave diferente. Se o navegador bloquear o armazenamento, você pode fechar o aviso durante a visita e ele pode voltar em uma próxima abertura.</p>
-    </section>
-    <section>
-      <h2>Serviços externos e controle no navegador</h2>
-      <p>O recurso técnico do Google Fonts e os destinos de WhatsApp e Instagram são descritos na <a href="privacidade.html">Política de Privacidade</a>. Você pode limpar os dados do site nas configurações do seu navegador. Isso faz o aviso aparecer novamente.</p>
-      <p>O botão “Entendi” registra ciência, sem autorizar publicidade ou rastreamento. <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/view">Guia de Cookies da ANPD</a>.</p>
-    </section>
+    <p class="legal-version" data-texto="documentos.versao">Minuta para revisão · 11 de dezembro de 2026</p>
+    <div data-corpo-documento></div>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span>CSRaudiovisual</span>
-      <nav class="legal-links" aria-label="Informações legais">
-        <a href="termos.html">Termos de Uso</a>
-        <a href="privacidade.html">Privacidade</a>
-        <a href="cookies.html" aria-current="page">Cookies e armazenamento</a>
+      <span data-texto="documentos.assinatura">CSRaudiovisual</span>
+      <nav class="legal-links" data-rotulo="site.rotuloLinksLegais" aria-label="Informações legais">
+        <a data-url="documentos.termos.url" data-texto="documentos.termos.rotulo" href="termos.html">Termos de Uso</a>
+        <a data-url="documentos.privacidade.url" data-texto="documentos.privacidade.rotulo" href="privacidade.html">Privacidade</a>
+        <a data-url="documentos.cookies.url" data-texto="documentos.cookies.rotulo" href="cookies.html" aria-current="page">Cookies e armazenamento</a>
       </nav>
     </div>
   </footer>
