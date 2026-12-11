@@ -127,6 +127,8 @@ const Masonry = ({
   captions = 'hover',
   parallax = 0,
   lightbox = true,
+  loading,
+  labels = {},
   draggable = true,
   onItemClick,
   onReorder,
@@ -883,6 +885,7 @@ const Masonry = ({
                 className={IMAGE}
                 src={item.img}
                 alt={item.alt ?? item.title ?? ''}
+                loading={loading}
                 draggable={false}
                 decoding="async"
                 data-loaded={loaded.current.has(id) ? '' : undefined}
@@ -962,7 +965,7 @@ const Masonry = ({
             className={BOX}
             role="dialog"
             aria-modal="true"
-            aria-label={openItem.title || openItem.alt || 'Image'}
+            aria-label={openItem.title || openItem.alt || labels.foto || 'Image'}
           >
             <div className={BOX_BACKDROP} data-box-backdrop="" onClick={closeBox} />
             <img
@@ -991,7 +994,7 @@ const Masonry = ({
               className={BOX_CLOSE}
               data-box-fade=""
               data-box-close=""
-              aria-label="Close"
+              aria-label={labels.fechar || 'Close'}
               onClick={closeBox}
             >
               <HugeiconsIcon icon={Cancel01Icon} size={20} strokeWidth={2} />
@@ -1002,7 +1005,7 @@ const Masonry = ({
                   type="button"
                   className={BOX_PREV}
                   data-box-fade=""
-                  aria-label="Previous"
+                  aria-label={labels.anterior || 'Previous'}
                   onClick={() => stepBox(-1)}
                 >
                   <HugeiconsIcon icon={ArrowLeft01Icon} size={20} strokeWidth={2} />
@@ -1011,7 +1014,7 @@ const Masonry = ({
                   type="button"
                   className={BOX_NEXT}
                   data-box-fade=""
-                  aria-label="Next"
+                  aria-label={labels.proxima || 'Next'}
                   onClick={() => stepBox(1)}
                 >
                   <HugeiconsIcon icon={ArrowRight01Icon} size={20} strokeWidth={2} />

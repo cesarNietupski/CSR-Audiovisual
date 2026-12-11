@@ -5,38 +5,16 @@ import GooeyNav from './components/GooeyNav';
 import Masonry from './components/Masonry';
 import SpotlightCard from './components/SpotlightCard';
 
-const navigation = [
-  { label: 'Início', href: '#inicio' },
-  { label: 'Portfólio', href: '#portfolio' },
-  { label: 'Planos', href: '#planos' },
-  { label: 'Contato', href: '#contato' },
-];
-
-const plans = [
-  {
-    name: 'Retrato Urbano',
-    description: 'Ensaio individual ao ar livre, com a cidade como cenário.',
-    price: 290,
-    inclusions: ['Até 1 hora de ensaio', '1 locação externa', '10 fotos editadas'],
-  },
-  {
-    name: 'Street Session',
-    description: 'Ensaio para explorar diferentes looks e locações urbanas.',
-    price: 590,
-    inclusions: ['Até 2 horas de ensaio', 'Até 2 locações', '25 fotos editadas'],
-  },
-  {
-    name: 'Editorial',
-    description: 'Projeto para marcas e criadores, com direção visual e planejamento de locações.',
-    price: 990,
-    inclusions: ['Até 4 horas de ensaio', 'Planejamento de looks e locações', '45 fotos editadas'],
-  },
-];
+const { site, capa, portfolio, planos, contato } = window.CSR_CONTEUDO;
+const navigation = ['inicio', 'portfolio', 'planos', 'contato'].map((section) => ({
+  label: site.menu[section],
+  href: `#${section}`,
+}));
 
 const brazilianReal = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL',
-  maximumFractionDigits: 0,
+  trailingZeroDisplay: 'stripIfInteger',
 });
 
 function Navigation() {
@@ -84,6 +62,7 @@ function Navigation() {
   return (
     <GooeyNav
       items={navigation}
+      ariaLabel={site.rotuloNavegacao}
       initialActiveIndex={0}
       activeIndex={active}
       theme="dark"
@@ -101,15 +80,13 @@ function Navigation() {
 }
 
 function PlanCards() {
-  const contactLink = document.getElementById('whatsapp-contact').href;
-
-  return plans.map((plan) => {
-    const link = new URL(contactLink);
-    link.searchParams.set('text', `Olá, CSR AudioVisual! Gostaria de saber mais sobre o plano ${plan.name}.`);
+  return planos.lista.map(({ nome, descricao, preco, itens }, index) => {
+    const link = new URL(contato.whatsapp.url, document.baseURI);
+    if (planos.mensagem) link.searchParams.set('text', planos.mensagem.replaceAll('{plano}', () => nome));
 
     return (
       <SpotlightCard
-        key={plan.name}
+        key={index}
         className="plan-card"
         theme="dark"
         spotlightColor="#ffffff"
@@ -125,14 +102,14 @@ function PlanCards() {
         flare
       >
         <article>
-          <h3>{plan.name}</h3>
-          <p className="plan-price">{brazilianReal.format(plan.price)}</p>
-          <p className="plan-description">{plan.description}</p>
+          <h3>{nome}</h3>
+          <p className="plan-price">{typeof preco === 'number' ? brazilianReal.format(preco) : preco}</p>
+          <p className="plan-description">{descricao}</p>
           <ul className="plan-inclusions">
-            {plan.inclusions.map((item) => <li key={item}>{item}</li>)}
+            {itens.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}
           </ul>
-          <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`Consultar ${plan.name} pelo WhatsApp`}>
-            Consultar no WhatsApp
+          <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={planos.rotuloBotao.replaceAll('{plano}', () => nome)}>
+            {planos.botao}
           </a>
         </article>
       </SpotlightCard>
@@ -140,31 +117,32 @@ function PlanCards() {
   });
 }
 
-const cards = [...document.querySelectorAll('.gallery-card')];
-const photographs = cards.map((card) => {
-  const photo = card.querySelector('img');
-  return {
-    id: card.dataset.category,
-    title: card.querySelector('h3').textContent,
-    img: photo.getAttribute('src'),
-    width: Number(photo.getAttribute('width')),
-    height: Number(photo.getAttribute('height')),
-    alt: photo.alt,
-  };
-});
+const galleries = portfolio.galerias
+  .map((gallery, id) => ({ ...gallery, id }))
+  .filter((gallery) => gallery.fotos.length > 0);
+const categories = [...new Set([...portfolio.categorias, ...galleries.map(({ categoria }) => categoria)])];
 
-function Gallery({ items, onClose }) {
+function Gallery({ gallery, onClose }) {
   const title = useRef(null);
   useLayoutEffect(() => {
     title.current.focus({ preventScroll: true });
     title.current.scrollIntoView({ block: 'start' });
   }, []);
 
+  const items = gallery.fotos.map((photo, index) => ({
+    id: String(index),
+    img: photo.arquivo,
+    alt: photo.descricao,
+    title: photo.legenda,
+    width: photo.largura,
+    height: photo.altura,
+  }));
+
   return (
     <section className="project-gallery" aria-labelledby="project-gallery-title">
       <div className="project-heading">
-        <h3 id="project-gallery-title" ref={title} tabIndex={-1}>{items[0].title}</h3>
-        <button onClick={onClose} type="button" className="gallery-close">Fechar galeria</button>
+        <h3 id="project-gallery-title" ref={title} tabIndex={-1}>{gallery.titulo}</h3>
+        <button onClick={onClose} type="button" className="gallery-close">{portfolio.fecharGaleria}</button>
       </div>
       <Masonry
         items={items}
@@ -174,6 +152,8 @@ function Gallery({ items, onClose }) {
         animateFrom="bottom"
         hoverEffect="zoom"
         captions="hover"
+        loading="lazy"
+        labels={portfolio.visualizador}
         lightbox
         draggable
       />
@@ -181,52 +161,72 @@ function Gallery({ items, onClose }) {
   );
 }
 
-const gallery = createRoot(document.getElementById('portfolio-gallery'));
-let sourceButton;
+function Portfolio() {
+  const [category, setCategory] = useState(null);
+  const [selected, setSelected] = useState(null);
+  const sourceLink = useRef(null);
+  const visible = galleries.filter((gallery) => category === null || gallery.categoria === category);
 
-function closeGallery() {
-  gallery.render(null);
-  sourceButton?.focus();
-  sourceButton = undefined;
-}
-
-function openGallery(selected, items) {
-  sourceButton = document.activeElement;
-  gallery.render(<Gallery key={selected.id} items={[selected, ...items.filter((photo) => photo !== selected)]} onClose={closeGallery} />);
-}
-
-const filters = document.querySelector('.filters');
-const filterButtons = [...filters.querySelectorAll('button')];
-const galleryStatus = document.getElementById('gallery-status');
-
-filters.hidden = false;
-filters.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-filter]');
-  if (!button) return;
-
-  if (sourceButton) {
-    gallery.render(null);
-    sourceButton = undefined;
+  function filter(nextCategory) {
+    setCategory(nextCategory);
+    setSelected(null);
   }
-  const category = button.dataset.filter;
-  for (const filter of filterButtons) filter.setAttribute('aria-pressed', String(filter === button));
-  for (const card of cards) card.hidden = category !== 'todos' && card.dataset.category !== category;
-  const count = cards.filter((card) => !card.hidden).length;
-  galleryStatus.textContent = count === 1 ? '1 trabalho exibido.' : `${count} trabalhos exibidos.`;
-});
 
-cards.forEach((card, index) => {
-  card.querySelector('a').addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    openGallery(photographs[index], photographs.filter((_, photoIndex) => !cards[photoIndex].hidden));
-  });
-});
+  function closeGallery() {
+    setSelected(null);
+    sourceLink.current?.focus();
+  }
+
+  return (
+    <>
+      <div className="filters" role="group" aria-label={portfolio.filtrar}>
+        <button type="button" aria-pressed={category === null} onClick={() => filter(null)}>{portfolio.todos}</button>
+        {categories.map((name) => (
+          <button key={name} type="button" aria-pressed={category === name} onClick={() => filter(name)}>{name}</button>
+        ))}
+      </div>
+      <p className="visually-hidden" role="status">
+        {visible.length === 1 ? portfolio.umaGaleriaVisivel : portfolio.galeriasVisiveis.replaceAll('{total}', visible.length)}
+      </p>
+      {visible.length > 0 ? (
+        <div className="gallery">
+          {visible.map((gallery) => {
+            const cover = gallery.fotos[0];
+            return (
+              <article key={gallery.id} className="gallery-card" data-category={gallery.categoria.toLowerCase()}>
+                <a
+                  className="gallery-image"
+                  href={cover.arquivo}
+                  aria-label={portfolio.abrirGaleria.replaceAll('{galeria}', () => gallery.titulo)}
+                  aria-controls="portfolio-gallery"
+                  aria-expanded={gallery === selected}
+                  onClick={(event) => {
+                    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+                    event.preventDefault();
+                    sourceLink.current = event.currentTarget;
+                    setSelected(gallery);
+                  }}
+                >
+                  <img src={cover.arquivo} alt={cover.descricao} width={cover.largura} height={cover.altura} loading="lazy" />
+                </a>
+                <div className="gallery-meta"><h3>{gallery.titulo}</h3><span>{gallery.categoria}</span></div>
+              </article>
+            );
+          })}
+        </div>
+      ) : <p className="demo-note">{portfolio.semGalerias}</p>}
+      <div id="portfolio-gallery">
+        {selected && <Gallery key={selected.id} gallery={selected} onClose={closeGallery} />}
+      </div>
+    </>
+  );
+}
 
 createRoot(document.getElementById('site-navigation')).render(<Navigation />);
+createRoot(document.getElementById('portfolio-conteudo')).render(<Portfolio />);
 createRoot(document.getElementById('hero-warp')).render(
   <WarpText
-    text="Bend the moment"
+    text={capa.texto}
     warpStrength={0.08}
     warpScale={1.7}
     speed={0.55}

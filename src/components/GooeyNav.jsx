@@ -203,6 +203,7 @@ const build = gl => {
 
 const GooeyNav = ({
   items = DEFAULT_ITEMS,
+  ariaLabel,
   initialActiveIndex = 0,
   activeIndex,
   onChange,
@@ -785,6 +786,7 @@ const GooeyNav = ({
 
   return (
     <nav
+      aria-label={ariaLabel}
       className={`gooey-nav ${SIZES[size] ?? SIZES.md}${frame ? ' gooey-nav--framed' : ''} ${className}`.trim()}
       style={{ ...THEMES[palette], '--gn-pill': pillColor, '--gn-active-ink': textColor, ...style }}
     >

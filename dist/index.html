@@ -4,33 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="CSR AudioVisual. Portfólio de fotografia urbana, retratos e editoriais. Encontre a CSR no WhatsApp e no Instagram.">
-  <title>CSR AudioVisual — Fotografia urbana</title>
-  <link rel="icon" href="assets/icone.png" type="image/png">
+  <meta name="description" data-descricao="site.descricao" content="CSR AudioVisual. Portfólio de fotografia urbana, retratos e editoriais. Encontre a CSR no WhatsApp e no Instagram.">
+  <title data-texto="site.titulo">CSR AudioVisual — Fotografia urbana</title>
+  <link data-url="site.icone" rel="icon" href="assets/icone.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;800&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="estilos.css">
   <link rel="stylesheet" href="aviso-armazenamento.css">
-  <script src="site.js?v=381f366d" defer></script>
+  <script src="conteudo.js" defer></script>
+  <script src="preencher-conteudo.js" defer></script>
+  <script src="site.js?v=conteudo-1" defer></script>
   <script src="aviso-armazenamento.js" defer></script>
   <script src="rolagem.js" defer></script>
 </head>
 <body id="inicio">
-  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <a class="skip-link" data-texto="site.pularParaConteudo" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#inicio" aria-label="CSR AudioVisual, início">
-        <span class="brand-initials">CSR</span>
-        <span class="brand-name">AudioVisual</span>
+      <a class="brand" data-rotulo="site.marcaAcessivel" href="#inicio" aria-label="CSR AudioVisual, início">
+        <span class="brand-initials" data-texto="site.iniciais">CSR</span>
+        <span class="brand-name" data-texto="site.nomeCurto">AudioVisual</span>
       </a>
       <div id="site-navigation">
-        <nav class="main-nav" aria-label="Navegação principal">
-          <a href="#inicio">Início</a>
-          <a href="#portfolio">Portfólio</a>
-          <a href="#planos">Planos</a>
-          <a href="#contato">Contato</a>
+        <nav class="main-nav" data-rotulo="site.rotuloNavegacao" aria-label="Navegação principal">
+          <a href="#inicio" data-texto="site.menu.inicio">Início</a>
+          <a href="#portfolio" data-texto="site.menu.portfolio">Portfólio</a>
+          <a href="#planos" data-texto="site.menu.planos">Planos</a>
+          <a href="#contato" data-texto="site.menu.contato">Contato</a>
         </nav>
       </div>
     </div>
@@ -38,77 +40,50 @@
 
   <main id="conteudo">
     <div class="hero">
-      <img src="assets/hero.jpg" width="1536" height="1024" alt="Retrato de perfil sob luzes vermelhas em um viaduto à noite" fetchpriority="high">
-      <div class="hero-overlay"><div id="hero-warp" class="shell"><p class="hero-fallback">Bend the moment</p></div></div>
+      <img data-foto="capa.foto" data-alt="capa.descricaoDaFoto" width="1536" height="1024" alt="Retrato de perfil sob luzes vermelhas em um viaduto à noite" fetchpriority="high">
+      <div class="hero-overlay"><div id="hero-warp" class="shell"><p class="hero-fallback" data-texto="capa.texto">Bend the moment</p></div></div>
     </div>
 
     <section class="intro editorial" id="apresentacao" aria-labelledby="intro-title">
-      <p class="eyebrow">Fotografia urbana</p>
-      <h1 id="intro-title">A cidade em cena.</h1>
-      <p>Retratos, ensaios e editoriais com a cidade como cenário. Entre o concreto e as luzes da rua, a CSR AudioVisual encontra espaço para imagens espontâneas.</p>
-      <a class="text-link" href="#portfolio">Ver portfólio</a>
+      <p class="eyebrow" data-texto="apresentacao.chamada">Fotografia urbana</p>
+      <h1 id="intro-title" data-texto="apresentacao.titulo">A cidade em cena.</h1>
+      <p data-texto="apresentacao.texto">Retratos, ensaios e editoriais com a cidade como cenário. Entre o concreto e as luzes da rua, a CSR AudioVisual encontra espaço para imagens espontâneas.</p>
+      <a class="text-link" href="#portfolio" data-url="apresentacao.botao.url" data-texto="apresentacao.botao.texto">Ver portfólio</a>
     </section>
 
     <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
       <div class="shell">
         <div class="portfolio-heading">
-          <p class="eyebrow">Portfólio</p>
-          <h2 id="portfolio-title">Olhares da rua</h2>
+          <p class="eyebrow" data-texto="portfolio.chamada">Portfólio</p>
+          <h2 id="portfolio-title" data-texto="portfolio.titulo">Olhares da rua</h2>
         </div>
-        <div class="filters" role="group" aria-label="Filtrar trabalhos" hidden>
-          <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-          <button type="button" data-filter="retratos" aria-pressed="false">Retratos</button>
-          <button type="button" data-filter="street" aria-pressed="false">Street</button>
-          <button type="button" data-filter="editorial" aria-pressed="false">Editorial</button>
-        </div>
-        <p class="visually-hidden" id="gallery-status" aria-live="polite"></p>
-        <div class="gallery">
-          <article class="gallery-card" data-category="retratos">
-            <a class="gallery-image" href="assets/pele-e-concreto.jpg" aria-label="Ampliar Pele e concreto">
-              <img src="assets/pele-e-concreto.jpg" width="504" height="1024" alt="Retrato em preto e branco de uma mulher com jaqueta de couro diante de uma parede de concreto" loading="lazy">
-            </a>
-            <div class="gallery-meta"><h3>Pele e concreto</h3><span>Retratos</span></div>
-          </article>
-          <article class="gallery-card" data-category="street">
-            <a class="gallery-image" href="assets/cidade-em-vermelho.jpg" aria-label="Ampliar Cidade em vermelho">
-              <img src="assets/cidade-em-vermelho.jpg" width="504" height="1024" alt="Silhueta em uma rua molhada, cercada de luzes vermelhas à noite" loading="lazy">
-            </a>
-            <div class="gallery-meta"><h3>Cidade em vermelho</h3><span>Street</span></div>
-          </article>
-          <article class="gallery-card" data-category="editorial">
-            <a class="gallery-image" href="assets/linhas-de-fuga.jpg" aria-label="Ampliar Linhas de fuga">
-              <img src="assets/linhas-de-fuga.jpg" width="504" height="1024" alt="Modelo com roupa escura em uma estrutura de concreto, fotografado em preto e branco" loading="lazy">
-            </a>
-            <div class="gallery-meta"><h3>Linhas de fuga</h3><span>Editorial</span></div>
-          </article>
-        </div>
-        <div id="portfolio-gallery"></div>
-        <p class="demo-note">Imagens demonstrativas geradas por IA.</p>
+        <div id="portfolio-conteudo"></div>
+        <p class="demo-note" data-texto="portfolio.nota" data-opcional>Imagens demonstrativas geradas por IA.</p>
       </div>
     </section>
 
     <section class="plans shell" id="planos" aria-labelledby="plans-title">
       <div class="portfolio-heading">
-        <p class="eyebrow">Fotografia</p>
-        <h2 id="plans-title">Planos de ensaio</h2>
+        <p class="eyebrow" data-texto="planos.chamada">Fotografia</p>
+        <h2 id="plans-title" data-texto="planos.titulo">Planos de ensaio</h2>
       </div>
       <div id="plan-cards" class="plan-grid"></div>
-      <p class="demo-note">Valores e itens de referência. Confirme os detalhes pelo WhatsApp.</p>
+      <p class="demo-note" data-texto="planos.nota" data-opcional>Valores e itens de referência. Confirme os detalhes pelo WhatsApp.</p>
     </section>
 
     <section class="contact" id="contato" aria-labelledby="contact-title">
       <div class="editorial">
-        <p class="eyebrow">Contato</p>
-        <h2 id="contact-title">Vamos conversar?</h2>
-        <p>Conte o que você tem em mente para o seu ensaio ou projeto.</p>
+        <p class="eyebrow" data-texto="contato.chamada">Contato</p>
+        <h2 id="contact-title" data-texto="contato.titulo">Vamos conversar?</h2>
+        <p data-texto="contato.texto">Conte o que você tem em mente para o seu ensaio ou projeto.</p>
         <div class="contact-actions">
-          <a class="contact-link contact-link--whatsapp" id="whatsapp-contact" href="https://wa.me/5547999034144?text=Ol%C3%A1%2C%20CSR%20AudioVisual%21%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Quero um Orçamento pelo WhatsApp">
+          <a class="contact-link contact-link--whatsapp" id="whatsapp-contact" data-url="contato.whatsapp.url" data-rotulo="contato.whatsapp.rotulo" href="https://wa.me/5547999034144?text=Ol%C3%A1%2C%20CSR%20AudioVisual%21%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Quero um Orçamento pelo WhatsApp">
             <span class="contact-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDYgMzQ2Ij4KICA8IS0tIFN5bWJvbCBmcm9tIHRoZSB3aGl0ZSBsb2dvIHN1cHBsaWVkIGJ5IHN0YXRpYy53aGF0c2FwcC5uZXQvcnNyYy5waHAveU0vci95cy01R1BUNHB3Uy5zdmcgLS0+CiAgPHN0eWxlIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE3MywwQzc3LjQ1LDAsMCw3Ny40NSwwLDE3M2MwLDMxLjQzLDguMzgsNjAuOTEsMjMuMDQsODYuMzFMMCwzNDZsODkuODctMjEuMjVjMjQuNjcsMTMuNTQsNTMsMjEuMjUsODMuMTMsMjEuMjUsOTUuNTUsMCwxNzMtNzcuNDUsMTczLTE3M1MyNjguNTUsMCwxNzMsMFpNMTczLDMxNS4wMWMtMjguOTEsMC01NS44MS04LjY0LTc4LjI0LTIzLjQ4bC01My4xLDEzLjUyLDE0Ljg5LTUwLjc1Yy0xNi4xMS0yMy4wMy0yNS41Ni01MS4wNi0yNS41Ni04MS4zLDAtNzguNDMsNjMuNTgtMTQyLjAxLDE0Mi4wMS0xNDIuMDFzMTQyLjAxLDYzLjU4LDE0Mi4wMSwxNDIuMDEtNjMuNTgsMTQyLjAxLTE0Mi4wMSwxNDIuMDFaIiAvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIxMy41NCwxOTUuODRsNDEuODYsMTkuNzNjMS45Mi45MSwzLjE1LDIuODUsMi45OCw0Ljk3LS40NSw1LjUxLTIuNjYsMTYuNTUtMTIuNTYsMjYuNDQtMjcuOTMsMjcuOTMtNzguMDktMy42Ny04MC4xMy00Ljg5LTEyLjM0LTYuNjMtMjQuMDYtMTUuNDktMzUuMTctMjYuNjEtMTEuMTEtMTEuMTEtMTkuOTgtMjIuODQtMjYuNjEtMzUuMTctMS4yMi0yLjA0LTMyLjgyLTUyLjE5LTQuODktODAuMTMsOS45LTkuOSwyMC45My0xMi4xLDI2LjQ0LTEyLjU2LDIuMTItLjE3LDQuMDcsMS4wNiw0Ljk3LDIuOThsMTkuNzMsNDEuODZjLjkzLDEuOTguNTIsNC4zMy0xLjAyLDUuODhsLTE0LjcxLDE0LjcxYy0zLjE4LDMuMTgtNC4xMiw4LjEzLTEuOTIsMTIuMDYsNS4zNyw5LjYzLDEyLjU5LDE4LjksMjAuOTUsMjcuNDMsOC41Myw4LjM2LDE3LjgsMTUuNTgsMjcuNDMsMjAuOTUsMy45MywyLjE5LDguODgsMS4yNiwxMi4wNi0xLjkybDE0LjcxLTE0LjcxYzEuNTUtMS41NSwzLjktMS45Niw1Ljg4LTEuMDJaIiAvPjwvZz4KPC9zdmc+DQo=" alt="" width="32" height="32"></span>
-            <span>Quero um Orçamento</span>
+            <span data-texto="contato.whatsapp.texto">Quero um Orçamento</span>
           </a>
-          <a class="contact-link contact-link--instagram" href="https://www.instagram.com/csr.fotos/" target="_blank" rel="noopener noreferrer" aria-label="@csr.fotos no Instagram">
+          <a class="contact-link contact-link--instagram" data-url="contato.instagram.url" data-rotulo="contato.instagram.rotulo" href="https://www.instagram.com/csr.fotos/" target="_blank" rel="noopener noreferrer" aria-label="@csr.fotos no Instagram">
             <span class="contact-logo"><img src="data:image/png;base64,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" alt="" width="300" height="300"></span>
-            <span>@csr.fotos</span>
+            <span data-texto="contato.instagram.texto">@csr.fotos</span>
           </a>
         </div>
       </div>
@@ -117,22 +92,22 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <span>CSR AudioVisual</span>
-      <nav class="legal-links" aria-label="Informações legais">
-        <a href="termos.html">Termos de Uso</a>
-        <a href="privacidade.html">Privacidade</a>
-        <a href="cookies.html">Cookies e armazenamento</a>
+      <span data-texto="site.assinatura">CSR AudioVisual</span>
+      <nav class="legal-links" data-rotulo="site.rotuloLinksLegais" aria-label="Informações legais">
+        <a data-url="documentos.termos.url" data-texto="documentos.termos.rotulo" href="termos.html">Termos de Uso</a>
+        <a data-url="documentos.privacidade.url" data-texto="documentos.privacidade.rotulo" href="privacidade.html">Privacidade</a>
+        <a data-url="documentos.cookies.url" data-texto="documentos.cookies.rotulo" href="cookies.html">Cookies e armazenamento</a>
       </nav>
-      <a href="#inicio">Voltar ao início</a>
+      <a href="#inicio" data-url="site.voltarAoInicio.url" data-texto="site.voltarAoInicio.texto">Voltar ao início</a>
     </div>
   </footer>
 
   <aside id="aviso-armazenamento" class="privacy-notice" aria-labelledby="aviso-armazenamento-titulo" hidden>
     <div>
-      <h2 id="aviso-armazenamento-titulo">Armazenamento no navegador</h2>
-      <p>Este site não usa cookies de publicidade, análise ou rastreamento. O navegador guarda apenas sua ciência deste aviso. <a href="privacidade.html">Política de Privacidade</a>.</p>
+      <h2 id="aviso-armazenamento-titulo" data-texto="aviso.titulo">Armazenamento no navegador</h2>
+      <p><span data-texto="aviso.texto">Este site não usa cookies de publicidade, análise ou rastreamento. O navegador guarda apenas sua ciência deste aviso.</span> <a href="privacidade.html" data-url="documentos.privacidade.url" data-texto="aviso.politica">Política de Privacidade</a>.</p>
     </div>
-    <button id="entendi-armazenamento" type="button">Entendi</button>
+    <button id="entendi-armazenamento" data-texto="aviso.botao" type="button">Entendi</button>
   </aside>
 
 </body>
