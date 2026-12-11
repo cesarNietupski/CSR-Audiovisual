@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="CSR AudioVisual. Portfólio de fotografia urbana, retratos e editoriais. Encontre a CSR no WhatsApp e no Instagram.">
+  <title>CSR AudioVisual — Fotografia urbana</title>
+  <link rel="icon" href="assets/icone.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;800&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="aviso-armazenamento.css">
+  <script src="site.js" defer></script>
+  <script src="aviso-armazenamento.js" defer></script>
+  <script src="rolagem.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="CSR AudioVisual, início">
+        <span class="brand-initials">CSR</span>
+        <span class="brand-name">AudioVisual</span>
+      </a>
+      <div id="site-navigation">
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#inicio">Início</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#planos">Planos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="hero">
+      <img src="assets/hero.jpg" width="1536" height="1024" alt="Retrato de perfil sob luzes vermelhas em um viaduto à noite" fetchpriority="high">
+      <div class="hero-overlay"><div id="hero-warp" class="shell"><p class="hero-fallback">Bend the moment</p></div></div>
+    </div>
+
+    <section class="intro editorial" id="apresentacao" aria-labelledby="intro-title">
+      <p class="eyebrow">Fotografia urbana</p>
+      <h1 id="intro-title">A cidade em cena.</h1>
+      <p>Retratos, ensaios e editoriais com a cidade como cenário. Entre o concreto e as luzes da rua, a CSR AudioVisual encontra espaço para imagens espontâneas.</p>
+      <a class="text-link" href="#portfolio">Ver portfólio</a>
+    </section>
+
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="shell">
+        <div class="portfolio-heading">
+          <p class="eyebrow">Portfólio</p>
+          <h2 id="portfolio-title">Olhares da rua</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar trabalhos" hidden>
+          <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="retratos" aria-pressed="false">Retratos</button>
+          <button type="button" data-filter="street" aria-pressed="false">Street</button>
+          <button type="button" data-filter="editorial" aria-pressed="false">Editorial</button>
+        </div>
+        <p class="visually-hidden" id="gallery-status" aria-live="polite"></p>
+        <div class="gallery">
+          <article class="gallery-card" data-category="retratos">
+            <a class="gallery-image" href="assets/pele-e-concreto.jpg" aria-label="Ampliar Pele e concreto">
+              <img src="assets/pele-e-concreto.jpg" width="504" height="1024" alt="Retrato em preto e branco de uma mulher com jaqueta de couro diante de uma parede de concreto" loading="lazy">
+            </a>
+            <div class="gallery-meta"><h3>Pele e concreto</h3><span>Retratos</span></div>
+          </article>
+          <article class="gallery-card" data-category="street">
+            <a class="gallery-image" href="assets/cidade-em-vermelho.jpg" aria-label="Ampliar Cidade em vermelho">
+              <img src="assets/cidade-em-vermelho.jpg" width="504" height="1024" alt="Silhueta em uma rua molhada, cercada de luzes vermelhas à noite" loading="lazy">
+            </a>
+            <div class="gallery-meta"><h3>Cidade em vermelho</h3><span>Street</span></div>
+          </article>
+          <article class="gallery-card" data-category="editorial">
+            <a class="gallery-image" href="assets/linhas-de-fuga.jpg" aria-label="Ampliar Linhas de fuga">
+              <img src="assets/linhas-de-fuga.jpg" width="504" height="1024" alt="Modelo com roupa escura em uma estrutura de concreto, fotografado em preto e branco" loading="lazy">
+            </a>
+            <div class="gallery-meta"><h3>Linhas de fuga</h3><span>Editorial</span></div>
+          </article>
+        </div>
+        <div id="portfolio-gallery"></div>
+        <p class="demo-note">Imagens demonstrativas geradas por IA.</p>
+      </div>
+    </section>
+
+    <section class="plans shell" id="planos" aria-labelledby="plans-title">
+      <div class="portfolio-heading">
+        <p class="eyebrow">Fotografia</p>
+        <h2 id="plans-title">Planos de ensaio</h2>
+      </div>
+      <div id="plan-cards" class="plan-grid"></div>
+      <p class="demo-note">Valores e itens de referência. Confirme os detalhes pelo WhatsApp.</p>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <div class="editorial">
+        <p class="eyebrow">Contato</p>
+        <h2 id="contact-title">Vamos conversar?</h2>
+        <p>Conte o que você tem em mente para o seu ensaio ou projeto.</p>
+        <div class="contact-actions">
+          <a class="contact-link contact-link--whatsapp" id="whatsapp-contact" href="https://wa.me/5547999034144?text=Ol%C3%A1%2C%20CSR%20AudioVisual%21%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Quero um Orçamento pelo WhatsApp">
+            <span class="contact-logo"><img src="assets/marca-whatsapp-mono.svg" alt="" width="32" height="32" loading="lazy"></span>
+            <span>Quero um Orçamento</span>
+          </a>
+          <a class="contact-link contact-link--instagram" href="https://www.instagram.com/csr.fotos/" target="_blank" rel="noopener noreferrer" aria-label="@csr.fotos no Instagram">
+            <span class="contact-logo"><img src="assets/marca-instagram-preta.png" alt="" width="300" height="300" loading="lazy"></span>
+            <span>@csr.fotos</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>CSR AudioVisual</span>
+      <nav class="legal-links" aria-label="Informações legais">
+        <a href="termos.html">Termos de Uso</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="cookies.html">Cookies e armazenamento</a>
+      </nav>
+      <a href="#inicio">Voltar ao início</a>
+    </div>
+  </footer>
+
+  <aside id="aviso-armazenamento" class="privacy-notice" aria-labelledby="aviso-armazenamento-titulo" hidden>
+    <div>
+      <h2 id="aviso-armazenamento-titulo">Armazenamento no navegador</h2>
+      <p>Este site não usa cookies de publicidade, análise ou rastreamento. O navegador guarda apenas sua ciência deste aviso. <a href="privacidade.html">Política de Privacidade</a>.</p>
+    </div>
+    <button id="entendi-armazenamento" type="button">Entendi</button>
+  </aside>
+
+</body>
+</html>
