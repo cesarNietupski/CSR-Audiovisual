@@ -60,6 +60,7 @@ window.CSR_CONTEUDO = {
 
     // Copie um bloco inteiro para criar outra galeria. A primeira foto é a capa.
     // Em fotos, adicione quantos itens quiser. A legenda é opcional.
+    // Use miniatura para uma cópia leve na grade. O campo arquivo abre na ampliação.
     // Em galerias grandes, acrescente largura e altura em pixels para agilizar o carregamento.
     galerias: [
       {
@@ -74,7 +75,14 @@ window.CSR_CONTEUDO = {
         categoria: 'Street',
         fotos: [
           { arquivo: 'assets/cidade-em-vermelho.jpg', descricao: 'Silhueta em uma rua molhada, cercada de luzes vermelhas à noite', legenda: 'Cidade em vermelho', largura: 504, altura: 1024 },
-          { arquivo: 'assets/muay-thai-CKMJ-27.jpg'},
+          {
+            arquivo: 'assets/muay-thai-CKMJ-27-web.webp',
+            miniatura: 'assets/muay-thai-CKMJ-27-mini.webp',
+            descricao: 'Luta de Muay thai',
+            legenda: 'Relaxamento',
+            largura: 1280,
+            altura: 1920,
+          },
         ],
       },
       {

@@ -152,7 +152,6 @@ const Masonry = ({
   const [width, setWidth] = useState(0);
   const [order, setOrder] = useState(null);
   const [measured, setMeasured] = useState({});
-  const [ready, setReady] = useState(() => !items.some(needsMeasure));
   const [ghosts, setGhosts] = useState([]);
   const [openId, setOpenId] = useState(null);
   const [closing, setClosing] = useState(false);
@@ -189,8 +188,8 @@ const Masonry = ({
   }, [items, order]);
 
   const layout = useMemo(
-    () => (width && ready ? layoutOf(ordered, width, columns, columnWidth, settings.gap, measured) : null),
-    [ordered, width, ready, columns, columnWidth, settings.gap, measured]
+    () => (width ? layoutOf(ordered, width, columns, columnWidth, settings.gap, measured) : null),
+    [ordered, width, columns, columnWidth, settings.gap, measured]
   );
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
@@ -208,41 +207,6 @@ const Masonry = ({
     setWidth(Math.round(root.getBoundingClientRect().width));
     return () => observer.disconnect();
   }, []);
-
-  const itemsRef = useRef(items);
-  itemsRef.current = items;
-  const measuredRef = useRef(measured);
-  measuredRef.current = measured;
-
-  useEffect(() => {
-    const known = measuredRef.current;
-    const missing = itemsRef.current.filter(item => needsMeasure(item) && !known[keyOf(item)]);
-    if (!missing.length) {
-      setReady(true);
-      return undefined;
-    }
-    let cancelled = false;
-    const timer = setTimeout(() => {
-      if (!cancelled) setReady(true);
-    }, 2500);
-    missing.forEach(item => {
-      const image = new Image();
-      image.onload = () => {
-        if (cancelled || !image.naturalWidth) return;
-        setMeasured(current => ({ ...current, [keyOf(item)]: image.naturalHeight / image.naturalWidth }));
-      };
-      image.src = item.img;
-    });
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [itemsKey]);
-
-  useEffect(() => {
-    if (ready) return;
-    if (items.every(item => !needsMeasure(item) || measured[keyOf(item)])) setReady(true);
-  }, [measured, ready, items]);
 
   const reduced = () =>
     typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
@@ -391,10 +355,14 @@ const Masonry = ({
   const revealRef = useRef(requestReveal);
   revealRef.current = requestReveal;
 
-  const markLoaded = id => {
+  const markLoaded = (item, image) => {
+    const id = keyOf(item);
+    if (needsMeasure(item) && image.naturalWidth > 0) {
+      const aspect = image.naturalHeight / image.naturalWidth;
+      setMeasured(current => current[id] === aspect ? current : { ...current, [id]: aspect });
+    }
     loaded.current.add(id);
-    const node = nodes.current.get(id);
-    node?.querySelector('img')?.setAttribute('data-loaded', '');
+    image.setAttribute('data-loaded', '');
     if (waiting.current.has(id)) requestReveal(id);
   };
 
@@ -418,6 +386,7 @@ const Masonry = ({
     if (!layout) return;
     const root = rootRef.current;
     const instant = reduced();
+    const showImmediately = settingsRef.current.animateFrom === 'none';
     layout.tiles.forEach(tile => {
       const node = nodes.current.get(tile.id);
       let spring = springs.current.get(tile.id);
@@ -433,15 +402,15 @@ const Masonry = ({
           ty: tile.y,
           w: tile.w,
           h: tile.h,
-          shown: false,
+          shown: showImmediately,
           dragging: false,
           blur: false,
-          reveal: 0,
+          reveal: showImmediately ? 1 : 0,
           start: 0
         };
         springs.current.set(tile.id, spring);
         if (node) {
-          node.style.opacity = '0';
+          if (!showImmediately) node.style.opacity = '0';
           node.style.transform = `translate3d(${tile.x}px, ${tile.y}px, 0)`;
         }
       } else if (spring.shown && Math.abs(spring.w - tile.w) > 0.5 && !instant) {
@@ -468,7 +437,7 @@ const Masonry = ({
   });
 
   useEffect(() => {
-    if (!layout) return undefined;
+    if (!layout || settingsRef.current.animateFrom === 'none') return undefined;
     const ids = layout.tiles.map(tile => tile.id);
     const reveal = revealRef.current;
     if (!settingsRef.current.revealOnScroll || typeof IntersectionObserver === 'undefined') {
@@ -863,6 +832,7 @@ const Masonry = ({
       className={[ROOT, className].filter(Boolean).join(' ')}
       style={{ '--masonry-radius': `${Math.max(0, radius)}px`, ...style }}
       data-hover={mode}
+      data-animate-from={settings.animateFrom}
       role="list"
     >
       {(layout?.tiles ?? []).map((tile, index) => {
@@ -883,17 +853,17 @@ const Masonry = ({
             <span className={PARALLAX} data-parallax="">
               <img
                 className={IMAGE}
-                src={item.img}
+                src={item.thumbnail || item.img}
                 alt={item.alt ?? item.title ?? ''}
-                loading={loading}
+                loading={item.priority ? 'eager' : loading}
                 draggable={false}
                 decoding="async"
                 data-loaded={loaded.current.has(id) ? '' : undefined}
                 ref={image => {
-                  if (image?.complete && image.naturalWidth && !loaded.current.has(id)) markLoaded(id);
+                  if (image?.complete && image.naturalWidth && !loaded.current.has(id)) markLoaded(item, image);
                 }}
-                onLoad={() => markLoaded(id)}
-                onError={() => markLoaded(id)}
+                onLoad={event => markLoaded(item, event.currentTarget)}
+                onError={event => markLoaded(item, event.currentTarget)}
               />
             </span>
             {captionMode !== 'none' && (item.title || item.description) && (
@@ -953,7 +923,7 @@ const Masonry = ({
           aria-hidden="true"
         >
           <div className={MEDIA}>
-            <img className={IMAGE} src={ghost.item.img} alt="" data-loaded="" draggable={false} />
+            <img className={IMAGE} src={ghost.item.thumbnail || ghost.item.img} alt="" data-loaded="" draggable={false} />
           </div>
         </div>
       ))}
@@ -974,7 +944,10 @@ const Masonry = ({
               src={openItem.img}
               alt={openItem.alt ?? openItem.title ?? ''}
               draggable={false}
-              style={{ width: box.width, height: box.height, left: box.left, top: box.top, borderRadius: 6 }}
+              style={{
+                width: box.width, height: box.height, left: box.left, top: box.top, borderRadius: 6,
+                backgroundImage: openItem.thumbnail ? `url(${JSON.stringify(openItem.thumbnail)})` : undefined,
+              }}
               onClick={closeBox}
             />
             {box.room > 0 && (

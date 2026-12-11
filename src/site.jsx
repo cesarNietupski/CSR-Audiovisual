@@ -121,6 +121,18 @@ const galleries = portfolio.galerias
   .map((gallery, id) => ({ ...gallery, id }))
   .filter((gallery) => gallery.fotos.length > 0);
 const categories = [...new Set([...portfolio.categorias, ...galleries.map(({ categoria }) => categoria)])];
+const warmedThumbnails = new Set();
+
+function warmGallery(gallery) {
+  if (navigator.connection?.saveData) return;
+  for (const { miniatura } of gallery.fotos.slice(0, 3)) {
+    if (!miniatura || warmedThumbnails.has(miniatura)) continue;
+    warmedThumbnails.add(miniatura);
+    const preview = new Image();
+    preview.fetchPriority = 'low';
+    preview.src = miniatura;
+  }
+}
 
 function Gallery({ gallery, onClose }) {
   const title = useRef(null);
@@ -132,6 +144,8 @@ function Gallery({ gallery, onClose }) {
   const items = gallery.fotos.map((photo, index) => ({
     id: String(index),
     img: photo.arquivo,
+    thumbnail: photo.miniatura,
+    priority: index < 3,
     alt: photo.descricao,
     title: photo.legenda,
     width: photo.largura,
@@ -149,7 +163,7 @@ function Gallery({ gallery, onClose }) {
         columnWidth={240}
         gap={12}
         radius={12}
-        animateFrom="bottom"
+        animateFrom="none"
         hoverEffect="zoom"
         captions="hover"
         loading="lazy"
@@ -200,6 +214,8 @@ function Portfolio() {
                   aria-label={portfolio.abrirGaleria.replaceAll('{galeria}', () => gallery.titulo)}
                   aria-controls="portfolio-gallery"
                   aria-expanded={gallery === selected}
+                  onPointerEnter={() => warmGallery(gallery)}
+                  onFocus={() => warmGallery(gallery)}
                   onClick={(event) => {
                     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
                     event.preventDefault();
@@ -207,7 +223,7 @@ function Portfolio() {
                     setSelected(gallery);
                   }}
                 >
-                  <img src={cover.arquivo} alt={cover.descricao} width={cover.largura} height={cover.altura} loading="lazy" />
+                  <img src={cover.miniatura || cover.arquivo} alt={cover.descricao} width={cover.largura} height={cover.altura} loading="lazy" />
                 </a>
                 <div className="gallery-meta"><h3>{gallery.titulo}</h3><span>{gallery.categoria}</span></div>
               </article>

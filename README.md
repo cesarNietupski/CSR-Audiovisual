@@ -24,6 +24,8 @@ Abra [`dist/conteudo.js`](dist/conteudo.js) no Bloco de Notas ou no VS Code. Sal
 
 Adicione `'Eventos'` na lista `categorias` e cole o exemplo dentro de `galerias`. Para incluir mais fotos, acrescente linhas em `fotos`. O campo `descricao` descreve a imagem para leitores de tela. `legenda` é opcional. Para galerias grandes, informe `largura` e `altura` em pixels quando souber as medidas.
 
+Para fotos mais leves, exporte `arquivo` em WebP com até 1920 pixels no lado maior. Você pode informar também `miniatura: 'assets/centro/foto-01-mini.webp'` com uma cópia da mesma foto de até 720 pixels no lado maior. A grade usa a miniatura e a ampliação usa o arquivo maior.
+
 ### Atualizar o site publicado
 
 No GitHub, selecione a branch `gh-pages` e edite `conteudo.js` na raiz. Para novas fotos, envie os arquivos para a pasta `assets` dessa mesma branch. O GitHub Pages publica os commits dessa branch. A versão do projeto na branch `main` usa `dist/conteudo.js`, por isso atualize também esse arquivo se você trabalha nas duas versões.

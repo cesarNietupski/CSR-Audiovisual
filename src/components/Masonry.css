@@ -110,6 +110,10 @@
   opacity: 1;
 }
 
+.masonry[data-animate-from='none'] .masonry__image {
+  transition-property: transform;
+}
+
 .masonry[data-hover='zoom'] .masonry__item:hover .masonry__image {
   transform: scale(1.07);
 }
@@ -190,6 +194,9 @@
   left: 0;
   display: block;
   object-fit: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   transform-origin: 0 0;
   will-change: transform;
   cursor: zoom-out;
