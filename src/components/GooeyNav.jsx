@@ -757,7 +757,7 @@ const GooeyNav = ({
       }
       const shared = {
         className: 'gooey-nav__link',
-        'aria-current': index === current ? 'page' : undefined,
+        'aria-current': index === current ? (item.href?.startsWith('#') ? 'location' : 'page') : undefined,
         onClick: event => {
           if (!item.href || item.href === '#') event.preventDefault();
           select(index);

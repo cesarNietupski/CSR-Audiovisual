@@ -40,13 +40,45 @@ const brazilianReal = new Intl.NumberFormat('pt-BR', {
 });
 
 function Navigation() {
-  const indexFromHash = () => Math.max(0, navigation.findIndex((item) => item.href === window.location.hash));
-  const [active, setActive] = useState(indexFromHash);
+  const [active, setActive] = useState(() => (
+    Math.max(0, navigation.findIndex((item) => item.href === window.location.hash))
+  ));
 
   useEffect(() => {
-    const syncHash = () => setActive(indexFromHash());
-    window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
+    const header = document.querySelector('.site-header');
+    const sections = navigation.slice(1).map(({ href }) => document.getElementById(href.slice(1)));
+    const page = document.scrollingElement;
+    let frame = null;
+
+    const syncSection = () => {
+      frame = null;
+      const maxScroll = page.scrollHeight - page.clientHeight;
+      if (maxScroll > 0 && page.scrollTop >= maxScroll - 2) {
+        setActive(navigation.length - 1);
+        return;
+      }
+
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const selectionLine = headerBottom + (page.clientHeight - headerBottom) * 0.2;
+      const section = sections.findLastIndex((element) => element.getBoundingClientRect().top <= selectionLine);
+      setActive(section + 1);
+    };
+
+    const scheduleSync = () => {
+      if (frame === null) frame = requestAnimationFrame(syncSection);
+    };
+
+    const observer = new ResizeObserver(scheduleSync);
+    const events = ['scroll', 'resize', 'hashchange', 'pageshow'];
+    for (const element of [header, ...sections]) observer.observe(element);
+    for (const event of events) window.addEventListener(event, scheduleSync, { passive: true });
+    scheduleSync();
+
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      observer.disconnect();
+      for (const event of events) window.removeEventListener(event, scheduleSync);
+    };
   }, []);
 
   return (
@@ -54,7 +86,6 @@ function Navigation() {
       items={navigation}
       initialActiveIndex={0}
       activeIndex={active}
-      onChange={setActive}
       theme="dark"
       size="md"
       frame
